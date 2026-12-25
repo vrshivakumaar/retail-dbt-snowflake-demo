@@ -14,3 +14,4 @@ models:
     marts:
       +schema: marts
       +materialized: incremental
+      +on_schema_change: fail
