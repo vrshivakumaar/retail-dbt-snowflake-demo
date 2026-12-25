@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: fct_daily_revenue
+    description: "Daily net revenue including late refund adjustments."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_date
+        data_type: date
+        constraints:
+          - type: not_null
+      - name: net_revenue
+        data_type: number
+        constraints:
+          - type: not_null
+      - name: order_count
+        data_type: number
+        constraints:
+          - type: not_null
+      - name: max_updated_at
+        data_type: timestamp_ntz
+        constraints:
+          - type: not_null
+    tests:
+      - unique:
+          column_name: order_date

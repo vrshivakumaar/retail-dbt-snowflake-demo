@@ -1,0 +1,10 @@
+snowflake_demo:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      role: RL_DBT_DEMO
+      warehouse: WH_DBT_TRANSFORM
+      database: RETAIL_DBT_DEMO
+      schema: STAGING
+      threads: 8
